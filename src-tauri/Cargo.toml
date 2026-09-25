@@ -1,0 +1,39 @@
+[package]
+name = "cue"
+version = "0.1.0"
+description = "Cue — a notch teleprompter"
+authors = ["Cue"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (cargo#8519).
+name = "cue_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.6.3", features = [] }
+
+[dependencies]
+tauri = { version = "=2.11.6", features = ["macos-private-api", "tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "=2.3.2"
+tauri-plugin-store = "=2.4.5"
+tauri-plugin-dialog = "=2.7.3"
+tauri-plugin-fs = "=2.5.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cpal = "=0.18.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "=0.6.4"
+objc2-foundation = "=0.3.2"
+objc2-app-kit = "=0.3.2"
+block2 = "=0.6.2"
+objc2-av-foundation = { version = "=0.3.2", default-features = false, features = ["std", "block2", "AVCaptureDevice", "AVMediaFormat"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

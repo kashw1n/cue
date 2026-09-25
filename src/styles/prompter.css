@@ -1,0 +1,191 @@
+:root {
+  --font-size: 26px;
+  --font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --line-height: 1.35;
+  --line-px: 35px;
+  --text-width: 560px;
+  --pad-x: 24px;
+  --text-color: #fff;
+  --guide-color: rgba(255, 255, 255, 0.1);
+  --bg: rgba(0, 0, 0, 0.92);
+  --guide-offset: 24px;
+  --top-inset: 0px;
+  --notch-width: 200px;
+  --align: left;
+  --radius: 18px;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+body[data-placement="floating"] .stage {
+  border-radius: 14px;
+}
+
+/* In notch mode the window overlaps the menu bar. Only a notch-wide black
+   "bridge" is drawn there, so the panel appears to hang from the notch while
+   menu-bar items on either side stay visible. */
+body[data-placement="notch"] .stage {
+  background: linear-gradient(to bottom, transparent var(--top-inset), var(--bg) var(--top-inset));
+}
+body[data-placement="notch"] .stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--notch-width);
+  height: calc(var(--top-inset) + 1px);
+  transform: translateX(-50%);
+  background: #000;
+}
+
+.viewport {
+  position: absolute;
+  inset: var(--top-inset) 0 0 0;
+  overflow: hidden;
+}
+
+body.fade .viewport {
+  --fade-top: var(--guide-offset);
+  --fade-bottom: 28%;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent 100%
+  );
+}
+
+.text {
+  position: relative;
+  box-sizing: border-box;
+  width: min(var(--text-width), 100% - 2 * var(--pad-x));
+  margin: 0 auto;
+  color: var(--text-color);
+  font-family: var(--font);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  text-align: var(--align);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  will-change: transform;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+.text p {
+  margin: 0;
+}
+
+.text strong {
+  font-weight: 800;
+}
+
+/* Paragraph break = pause marker. */
+.text .pause {
+  height: var(--line-px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+body.align-center .text .pause {
+  justify-content: center;
+}
+.text .pause::before {
+  content: "";
+  width: 2.2em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--text-color);
+  opacity: 0.28;
+}
+
+.text .end {
+  height: 1px;
+}
+
+.guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--top-inset) + var(--guide-offset));
+  height: var(--line-px);
+  background: var(--guide-color);
+  pointer-events: none;
+}
+.guide::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 2px;
+  background: #0a84ff;
+}
+body.no-guide .guide {
+  display: none;
+}
+
+.countdown {
+  position: absolute;
+  inset: var(--top-inset) 0 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 64px/1 var(--font);
+  color: var(--text-color);
+  background: var(--bg);
+}
+
+.status {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font: 600 11px/1.4 -apple-system, system-ui, sans-serif;
+  color: var(--text-color);
+  background: rgba(127, 127, 127, 0.25);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.resize-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(127, 127, 127, 0.5) 50%);
+  border-bottom-right-radius: 14px;
+}
+
+[hidden] {
+  display: none !important;
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cue Prompter</title>
+    <link rel="stylesheet" href="./styles/prompter.css" />
+    <script type="module" src="./prompter/main.ts"></script>
+  </head>
+  <body>
+    <div id="stage" class="stage">
+      <div id="viewport" class="viewport">
+        <div id="text" class="text"></div>
+      </div>
+      <div id="guide" class="guide" aria-hidden="true"></div>
+      <div id="countdown" class="countdown" hidden></div>
+      <div id="status" class="status" hidden></div>
+      <div id="drag" class="drag-handle" data-tauri-drag-region hidden></div>
+      <div id="grip" class="resize-grip" hidden></div>
+    </div>
+  </body>
+</html>

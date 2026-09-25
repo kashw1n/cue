@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cue</title>
+    <link rel="stylesheet" href="./styles/editor.css" />
+    <script type="module" src="./editor/main.ts"></script>
+  </head>
+  <body>
+    <header class="toolbar" data-tauri-drag-region>
+      <div class="toolbar-group">
+        <button id="btn-play" class="btn primary" title="Start / pause">
+          <span class="icon" aria-hidden="true">▶</span><span class="label">Start</span>
+        </button>
+        <button id="btn-restart" class="btn" title="Restart from top">⟲</button>
+        <div class="segmented" role="radiogroup" aria-label="Scrolling mode" id="mode-group">
+          <button role="radio" data-mode="voice">Voice</button>
+          <button role="radio" data-mode="constant">Constant</button>
+          <button role="radio" data-mode="manual">Manual</button>
+        </div>
+      </div>
+      <div class="toolbar-group" data-tauri-drag-region>
+        <label class="speed" title="Scroll speed">
+          <span>Speed</span>
+          <input id="speed" type="range" min="3" max="80" step="1" />
+          <output id="speed-out"></output>
+        </label>
+        <div class="meter" id="meter" title="Microphone level">
+          <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div><div class="meter-threshold" id="meter-threshold"></div></div>
+          <span class="meter-dot" id="meter-dot"></span>
+        </div>
+        <button id="btn-toggle-prompter" class="btn" title="Show / hide prompter">Show prompter</button>
+      </div>
+    </header>
+
+    <div class="banner" id="banner" hidden></div>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <h2>Scripts</h2>
+          <div class="sidebar-actions">
+            <button id="btn-new" class="btn small" title="New script">＋</button>
+            <button id="btn-import" class="btn small" title="Import .txt / .md">Import</button>
+          </div>
+        </div>
+        <ul id="script-list" class="script-list"></ul>
+      </aside>
+
+      <section class="editor-pane">
+        <input id="script-title" class="script-title" placeholder="Untitled script" spellcheck="false" />
+        <textarea id="script-body" class="script-body" spellcheck="true"
+          placeholder="Write or paste your script here.&#10;&#10;**Bold** text is emphasized. A blank line marks a pause."></textarea>
+        <footer class="editor-foot">
+          <span id="stats"></span>
+          <button id="btn-delete" class="btn small danger">Delete script</button>
+        </footer>
+      </section>
+
+      <aside class="settings" id="settings">
+        <details open>
+          <summary>Prompter</summary>
+          <div class="field">
+            <label for="placement">Placement</label>
+            <select id="placement">
+              <option value="notch">Notch</option>
+              <option value="top-center">Top center</option>
+              <option value="floating">Floating</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="display">Display</label>
+            <select id="display"></select>
+          </div>
+          <div class="field">
+            <label for="prompterHeight">Height <output data-for="prompterHeight"></output></label>
+            <input id="prompterHeight" type="range" min="80" max="600" step="10" />
+          </div>
+          <div class="field check">
+            <label><input id="countdown" type="checkbox" /> 3-2-1 countdown before start</label>
+          </div>
+        </details>
+
+        <details open>
+          <summary>Appearance</summary>
+          <div class="field">
+            <label for="fontSize">Font size <output data-for="fontSize"></output></label>
+            <input id="fontSize" type="range" min="12" max="72" step="1" />
+          </div>
+          <div class="field">
+            <label for="fontFamily">Font</label>
+            <select id="fontFamily">
+              <option value="system">System (SF Pro)</option>
+              <option value="rounded">SF Pro Rounded</option>
+              <option value="helvetica">Helvetica Neue</option>
+              <option value="georgia">Georgia</option>
+              <option value="newyork">New York (serif)</option>
+              <option value="avenir">Avenir Next</option>
+              <option value="menlo">Menlo (mono)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lineHeight">Line height <output data-for="lineHeight"></output></label>
+            <input id="lineHeight" type="range" min="1" max="2.2" step="0.05" />
+          </div>
+          <div class="field">
+            <label for="textWidth">Text width <output data-for="textWidth"></output></label>
+            <input id="textWidth" type="range" min="240" max="1200" step="10" />
+          </div>
+          <div class="field row">
+            <label>Text <input id="textColor" type="color" /></label>
+            <label>Background <input id="bgColor" type="color" /></label>
+          </div>
+          <div class="field">
+            <label for="bgOpacity">Background opacity <output data-for="bgOpacity"></output></label>
+            <input id="bgOpacity" type="range" min="0" max="1" step="0.05" />
+          </div>
+          <div class="field">
+            <label for="align">Alignment</label>
+            <select id="align">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+            </select>
+          </div>
+          <div class="field check">
+            <label><input id="guide" type="checkbox" /> Reading guide</label>
+          </div>
+          <div class="field check">
+            <label><input id="fade" type="checkbox" /> Fade top &amp; bottom edges</label>
+          </div>
+        </details>
+
+        <details>
+          <summary>Voice</summary>
+          <div class="field">
+            <label for="sensitivity">Sensitivity <output data-for="sensitivity"></output></label>
+            <input id="sensitivity" type="range" min="0" max="100" step="1" />
+          </div>
+          <div class="field">
+            <label for="attackMs">Attack <output data-for="attackMs"></output></label>
+            <input id="attackMs" type="range" min="30" max="400" step="10" />
+          </div>
+          <div class="field">
+            <label for="releaseMs">Release <output data-for="releaseMs"></output></label>
+            <input id="releaseMs" type="range" min="200" max="2000" step="50" />
+          </div>
+          <p class="hint" id="mic-status"></p>
+        </details>
+
+        <details>
+          <summary>Shortcuts</summary>
+          <p class="hint">Click a field and press a new combination. Esc cancels, Backspace clears.</p>
+          <div id="shortcut-list" class="shortcut-list"></div>
+          <button id="btn-reset-shortcuts" class="btn small">Reset to defaults</button>
+          <p class="hint error" id="shortcut-errors"></p>
+        </details>
+      </aside>
+    </main>
+  </body>
+</html>
