@@ -8,6 +8,8 @@ apps), never takes focus from your call app, and is excluded from screen capture
 Built with Tauri v2 (Rust) and vanilla TypeScript. Fully offline: no network
 requests, no analytics, no accounts.
 
+**Website:** <https://kashw1n.github.io/cue/> · **Download:** [latest release](https://github.com/kashw1n/cue/releases/latest)
+
 ## Features
 
 - **Placement:** *Notch* (hugs the notch; the default on notched MacBooks),

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cue — a notch teleprompter for your Mac</title>
+  <meta name="description" content="Cue puts your script right under your MacBook camera, so you can read while keeping eye contact on video calls. Hidden from screen sharing, voice-activated, fully offline." />
+  <meta property="og:title" content="Cue — a notch teleprompter for your Mac" />
+  <meta property="og:description" content="Read your script right under the camera. Keep eye contact. Hidden from screen sharing." />
+  <meta property="og:image" content="https://kashw1n.github.io/cue/assets/icon-1024.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28" /> Cue</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#privacy">Screen sharing</a>
+      <a href="#shortcuts">Shortcuts</a>
+      <a href="#install">Install</a>
+      <a class="gh" href="https://github.com/kashw1n/cue" aria-label="Cue on GitHub">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A teleprompter that lives in your notch</p>
+        <h1>Read your script.<br /><span class="grad">Keep eye contact.</span></h1>
+        <p class="lede">
+          Cue puts your notes right under your MacBook camera, so on video calls and livestreams
+          you look at the people you're talking to, not at a second window.
+          It scrolls when you speak, pauses when you stop, and stays out of your screen shares.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/kashw1n/cue/releases/latest/download/Cue_0.1.0_aarch64.dmg">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.2z"/></svg>
+            Download for macOS
+          </a>
+          <a class="btn ghost" href="https://github.com/kashw1n/cue">View source</a>
+        </div>
+        <p class="fine">Free · macOS 12+ · Apple Silicon · 2.4 MB · No account, no network</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="laptop" id="hero-laptop">
+          <div class="screen">
+            <div class="wallpaper"></div>
+
+            <!-- a video call -->
+            <div class="call">
+              <div class="call-bar">
+                <span class="rec"></span> Weekly sync
+                <span class="call-time">24:13</span>
+              </div>
+              <div class="tiles">
+                <div class="tile t1"><span class="avatar">MR</span><span class="who">Maya R.</span></div>
+                <div class="tile t2"><span class="avatar">JK</span><span class="who">Jon K.</span></div>
+                <div class="tile t3"><span class="avatar">AL</span><span class="who">Ana L.</span></div>
+                <div class="tile t4 you">
+                  <span class="avatar">You</span>
+                  <span class="who"><i class="mic"><b></b><b></b><b></b></i> You</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- menu bar + notch -->
+            <div class="menubar">
+              <span class="mb-left"><b></b> Zoom &nbsp; Meeting &nbsp; View &nbsp; Window</span>
+              <span class="mb-right">▮▮▮ &nbsp; 9:41</span>
+            </div>
+            <div class="notch"><span class="cam"></span></div>
+
+            <!-- the prompter (a live replica of Cue's overlay) -->
+            <div class="prompter" aria-hidden="true">
+              <div class="p-view">
+                <div class="p-text">
+                  <p>Hi everyone, and thanks for joining.</p>
+                  <div class="p-pause"></div>
+                  <p>Today I want to walk you through <strong>three things</strong>: where we are, what changed this month, and what we need from you.</p>
+                  <div class="p-pause"></div>
+                  <p>First, where we are. The project is on track, and the team shipped every milestone we planned.</p>
+                  <div class="p-pause"></div>
+                  <p>Second, we moved the launch up by one week, because testing went better than expected.</p>
+                  <div class="p-pause"></div>
+                  <p>Finally, please review the proposal by Friday.</p>
+                </div>
+              </div>
+              <div class="p-guide"></div>
+            </div>
+          </div>
+          <div class="base"><span></span></div>
+        </div>
+        <p class="caption">The prompter hangs from the notch, right under the camera. Your eyes stay where the lens is.</p>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section id="features" class="section">
+      <h2>Made for live calls</h2>
+      <p class="section-lede">Everything a teleprompter needs to be when you can't afford to look away.</p>
+      <div class="grid">
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 4h4v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/><path d="M7 11h10M7 14h7"/></svg>
+          <h3>Hugs the notch</h3>
+          <p>Cue finds your notch and camera, then hangs just below them, above the menu bar. No notch? It sits right under the camera. Or float it anywhere.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <h3>Scrolls when you speak</h3>
+          <p>Voice mode listens to your mic level and moves only while you talk, easing to a stop when you pause. It ignores fans and room noise. Constant and manual modes are there too.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 4l16 16"/></svg>
+          <h3>Hidden from screen shares</h3>
+          <p>The overlay is excluded from screen capture, so you can share your whole screen and the people on the call won't see your notes.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l6 16 2-7 7-2z"/></svg>
+          <h3>Never steals focus</h3>
+          <p>It stays on top of everything, full-screen calls and every Space included, without ever taking keyboard focus from your call app.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10"/></svg>
+          <h3>Global shortcuts</h3>
+          <p>Play, pause, speed up, jump a sentence or restart while your call app is focused. Every shortcut can be changed.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <h3>Offline &amp; private</h3>
+          <p>No account, no analytics, no network requests. Audio levels are measured on your Mac and never recorded. Scripts stay on your disk.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN SHARE ================= -->
+    <section id="privacy" class="section">
+      <h2>Your notes stay yours</h2>
+      <p class="section-lede">Share your entire screen: you see the prompter, and the people on the call don't.</p>
+      <div class="compare">
+        <figure>
+          <div class="mini" data-clone="with"></div>
+          <figcaption><span class="dot you"></span> On your screen</figcaption>
+        </figure>
+        <figure>
+          <div class="mini" data-clone="without"></div>
+          <figcaption><span class="dot them"></span> What they see</figcaption>
+        </figure>
+      </div>
+      <p class="note">
+        We tested this on macOS 26 with ScreenCaptureKit, the capture system that Zoom, Teams, Meet in Chrome, OBS and QuickTime use.
+        Capture behavior can vary between apps and macOS versions, so try it once with your own setup.
+        The safest option is always to share a single window instead of the whole screen.
+      </p>
+    </section>
+
+    <!-- ================= EDITOR ================= -->
+    <section class="section">
+      <h2>Write, import, rehearse</h2>
+      <p class="section-lede">
+        A simple editor with <code>**bold**</code> emphasis and paragraph breaks as pause markers.
+        Import <code>.txt</code> and <code>.md</code> files, keep as many scripts as you like, and every
+        script remembers where you stopped. Font, size, width, colors, opacity, a reading guide, edge
+        fades and a 3-2-1 countdown all preview live on the prompter.
+      </p>
+      <figure class="shot">
+        <img src="assets/editor.png" width="1100" height="720" loading="lazy"
+             alt="The Cue editor: a script list, the script text, playback controls with a live microphone level meter, and appearance settings." />
+      </figure>
+    </section>
+
+    <!-- ================= SHORTCUTS ================= -->
+    <section id="shortcuts" class="section">
+      <h2>Drive it without looking</h2>
+      <p class="section-lede">Global shortcuts work while your call app is in front. The defaults avoid clashing with system text selection and with Zoom and Teams.</p>
+      <div class="keys">
+        <div><span class="k"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Space</kbd></span><span>Play / pause</span></div>
+        <div><span class="k"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↑</kbd> <kbd>↓</kbd></span><span>Faster / slower</span></div>
+        <div><span class="k"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd> <kbd>→</kbd></span><span>Back / forward a sentence</span></div>
+        <div><span class="k"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>H</kbd></span><span>Show / hide prompter</span></div>
+        <div><span class="k"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>R</kbd></span><span>Restart from the top</span></div>
+        <div><span class="k"><span class="hover-ico">⌖</span></span><span>Hover over the prompter to pause</span></div>
+      </div>
+    </section>
+
+    <!-- ================= INSTALL ================= -->
+    <section id="install" class="section">
+      <h2>Install in a minute</h2>
+      <ol class="steps">
+        <li>
+          <h3>Download</h3>
+          <p>Get <a href="https://github.com/kashw1n/cue/releases/latest">the latest release</a>, open the <code>.dmg</code>, and drag <b>Cue</b> into <b>Applications</b>.</p>
+        </li>
+        <li>
+          <h3>Open it the first time</h3>
+          <p>Cue isn't notarized by Apple yet, so macOS may block the first launch. Right-click <b>Cue</b> → <b>Open</b> → <b>Open</b>, or go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
+        </li>
+        <li>
+          <h3>Allow the microphone</h3>
+          <p>When you first use Voice mode, click <b>Allow</b>. Cue only measures loudness to decide when to scroll. Nothing is recorded or sent anywhere.</p>
+        </li>
+      </ol>
+      <p class="note">
+        Using an Intel Mac, or want to build it yourself? Cue is a small Tauri app:
+        <code>npm install &amp;&amp; npm run tauri build</code>. See the
+        <a href="https://github.com/kashw1n/cue#readme">README</a> for details.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><img src="assets/icon.png" alt="" width="20" height="20" /> Cue</span>
+    <span>Built with <a href="https://tauri.app">Tauri</a> · <a href="https://github.com/kashw1n/cue">Source on GitHub</a> · <a href="https://github.com/kashw1n/cue/issues">Report an issue</a></span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
