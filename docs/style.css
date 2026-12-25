@@ -241,8 +241,8 @@ h1 {
   box-shadow: 0 0 0 0.15cqw #111;
 }
 
-/* the call app */
-.call {
+/* the recording app */
+.recorder {
   position: absolute;
   inset: 5.6cqw 3.2cqw 2.4cqw;
   border-radius: 1.2cqw;
@@ -252,7 +252,7 @@ h1 {
   display: flex;
   flex-direction: column;
 }
-.call-bar {
+.rec-bar {
   display: flex;
   align-items: center;
   gap: 0.8cqw;
@@ -262,39 +262,37 @@ h1 {
   color: #d4d4da;
   background: #202027;
 }
-.call-time { margin-left: auto; color: #8a8a94; font-variant-numeric: tabular-nums; }
+.rec-time { margin-left: auto; color: #8a8a94; font-variant-numeric: tabular-nums; }
 .rec { width: 0.9cqw; height: 0.9cqw; border-radius: 50%; background: #ff453a; }
-.tiles {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.7cqw;
-  padding: 0.7cqw;
-}
-.tile {
+.viewfinder {
   position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0.7cqw;
   border-radius: 0.9cqw;
-  display: grid;
-  place-items: center;
   overflow: hidden;
   border: 0.2cqw solid transparent;
+  background:
+    radial-gradient(30cqw 26cqw at 78% 30%, rgba(255, 190, 120, 0.35), transparent 70%),
+    linear-gradient(135deg, #1b2740, #2c4a78);
   transition: border-color 0.2s ease;
 }
-.t1 { background: linear-gradient(135deg, #3d2c1f, #7a5033); }
-.t2 { background: linear-gradient(135deg, #1f3a3d, #2f6b63); }
-.t3 { background: linear-gradient(135deg, #2c1f3d, #5b3f86); }
-.t4 { background: linear-gradient(135deg, #1b2740, #2c4a78); }
-.tile.speaking { border-color: var(--green); }
-.avatar {
-  width: 7cqw;
-  height: 7cqw;
+.viewfinder.speaking { border-color: var(--green); }
+/* Sized so the head clears the prompter that hangs over the preview. */
+.person { position: absolute; left: 50%; bottom: 0; height: 80%; transform: translateX(-50%); }
+.person .body { fill: #d9643f; }
+.person .neck { fill: #c98f6b; }
+.person .face { fill: #e3ab85; }
+.person .hair { fill: #2a1d1a; }
+.rec-btn {
+  position: absolute;
+  right: 1.4cqw;
+  bottom: 1.2cqw;
+  width: 4cqw;
+  height: 4cqw;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 2cqw;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(255, 255, 255, 0.14);
+  border: 0.35cqw solid #fff;
+  background: radial-gradient(circle, #ff453a 58%, transparent 61%);
 }
 .who {
   position: absolute;
@@ -421,7 +419,7 @@ h1 {
   stroke-linejoin: round;
 }
 
-/* screen-share comparison */
+/* screen-recording comparison */
 .compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -443,8 +441,8 @@ h1 {
 }
 .share-badge {
   position: absolute;
-  right: 2cqw;
-  bottom: 3.6cqw;
+  right: 4.6cqw;
+  top: 9.8cqw;
   z-index: 4;
   padding: 0.5cqw 1.2cqw;
   border-radius: 0.8cqw;

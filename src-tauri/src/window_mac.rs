@@ -25,7 +25,7 @@ pub const EVT_SCREENS_CHANGED: &str = "cue:screens-changed";
 
 define_class!(
     /// Non-activating panel used for the prompter. Clicking, dragging or
-    /// scrolling it never activates Cue, so the call app keeps focus, and panels
+    /// scrolling it never activates Cue, so the recording app keeps focus, and panels
     /// of this kind may appear over other apps' full-screen Spaces.
     // SAFETY: NSPanel has no subclassing requirements and adds no instance
     // variables over NSWindow (both 520 bytes, checked with
@@ -229,7 +229,7 @@ pub fn configure_overlay(w: &WebviewWindow) -> tauri::Result<()> {
     panel.setBecomesKeyOnlyIfNeeded(true);
     panel.setWorksWhenModal(true);
     // NSPanel defaults to hiding when the app deactivates, which is exactly
-    // when the call app is in front.
+    // when the recording app is in front.
     panel.setHidesOnDeactivate(false);
     panel.setLevel(OVERLAY_LEVEL);
     panel.setCollectionBehavior(

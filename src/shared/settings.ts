@@ -65,7 +65,7 @@ export const ACTION_LABELS: Record<Action, string> = {
 
 /**
  * ⌘⇧Space for play/pause; everything else on ⌃⌥ because ⌘⇧+arrows is system-wide
- * text selection and Zoom/Teams use ⌘⇧H / ⌘⇧R.
+ * text selection and ⌘⇧H / ⌘⇧R are common in-app shortcuts.
  */
 export const DEFAULT_SHORTCUTS: Record<Action, string> = {
   togglePlay: "Command+Shift+Space",
@@ -146,14 +146,14 @@ export function newScript(title = "Untitled script", body = ""): Script {
   };
 }
 
-export const SAMPLE_SCRIPT = `Hi everyone, and thanks for joining.
+export const SAMPLE_SCRIPT = `Hi, and welcome back to the channel.
 
-Today I want to walk you through **three things**: where we are, what changed this month, and what we need from you.
+In this video I want to show you **three things** that make talking to a camera feel much easier.
 
-First, where we are. The project is on track, and the team shipped every milestone we planned for this quarter.
+First, write the way you speak. Short sentences are easier to read, and easier to listen to.
 
-Second, what changed. We moved the launch date up by one week, because early testing went better than expected.
+Second, slow down. A pause feels long to you, but it sounds natural when you play it back.
 
-Finally, what we need from you. Please review the proposal by Friday, and send any questions my way.
+Finally, look at the lens, not at yourself. Keep your script close to the camera, and your eyes will stay there too.
 
-Thanks — let's open it up for questions.`;
+Thanks for watching, and see you in the next one.`;

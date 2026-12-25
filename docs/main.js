@@ -1,4 +1,4 @@
-// Landing-page demo: clones the hero screen into the screen-share comparison,
+// Landing-page demo: clones the hero screen into the screen-recording comparison,
 // and animates every prompter replica the way Cue's voice mode behaves —
 // scrolls while "speaking", eases to a stop in pauses.
 (() => {
@@ -12,15 +12,15 @@
       clone.querySelector(".prompter")?.remove();
       const badge = document.createElement("div");
       badge.className = "share-badge";
-      badge.textContent = "● Sharing entire screen";
+      badge.textContent = "● Recording screen";
       clone.append(badge);
     }
     slot.append(clone);
   }
 
   const texts = [...document.querySelectorAll(".p-text")];
-  const speakers = [...document.querySelectorAll(".tile.you")];
-  const bars = [...document.querySelectorAll(".tile.you .mic b")];
+  const speakers = [...document.querySelectorAll(".viewfinder.you")];
+  const bars = [...document.querySelectorAll(".viewfinder.you .mic b")];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
 

@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cue — a notch teleprompter for your Mac</title>
-  <meta name="description" content="Cue puts your script right under your MacBook camera, so you can read while keeping eye contact on video calls. Hidden from screen sharing, voice-activated, fully offline." />
+  <meta name="description" content="Cue puts your script right under your MacBook camera, so you can record videos while reading and still look into the lens. Voice-activated, hidden from screen recordings, fully offline." />
   <meta property="og:title" content="Cue — a notch teleprompter for your Mac" />
-  <meta property="og:description" content="Read your script right under the camera. Keep eye contact. Hidden from screen sharing." />
+  <meta property="og:description" content="Record videos without memorizing lines. Read your script right under the camera and keep eye contact." />
   <meta property="og:image" content="https://kashw1n.github.io/cue/assets/icon-1024.png" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0b0b0f" />
@@ -19,7 +19,7 @@
     <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28" /> Cue</a>
     <nav>
       <a href="#features">Features</a>
-      <a href="#privacy">Screen sharing</a>
+      <a href="#recording">Screen recording</a>
       <a href="#shortcuts">Shortcuts</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/kashw1n/cue" aria-label="Cue on GitHub">
@@ -36,9 +36,9 @@
         <p class="eyebrow">A teleprompter that lives in your notch</p>
         <h1>Read your script.<br /><span class="grad">Keep eye contact.</span></h1>
         <p class="lede">
-          Cue puts your notes right under your MacBook camera, so on video calls and livestreams
-          you look at the people you're talking to, not at a second window.
-          It scrolls when you speak, pauses when you stop, and stays out of your screen shares.
+          Cue is a teleprompter for recording videos on your Mac. Your script sits right under the
+          camera, so when people play the video back, you're looking at them, not reading off to the side.
+          It scrolls when you speak and pauses when you stop.
         </p>
         <div class="cta">
           <a class="btn primary" href="https://github.com/kashw1n/cue/releases/latest/download/Cue_0.1.0_aarch64.dmg">
@@ -55,26 +55,27 @@
           <div class="screen">
             <div class="wallpaper"></div>
 
-            <!-- a video call -->
-            <div class="call">
-              <div class="call-bar">
-                <span class="rec"></span> Weekly sync
-                <span class="call-time">24:13</span>
+            <!-- a camera recording app -->
+            <div class="recorder">
+              <div class="rec-bar">
+                <span class="rec"></span> Recording
+                <span class="rec-time">00:42</span>
               </div>
-              <div class="tiles">
-                <div class="tile t1"><span class="avatar">MR</span><span class="who">Maya R.</span></div>
-                <div class="tile t2"><span class="avatar">JK</span><span class="who">Jon K.</span></div>
-                <div class="tile t3"><span class="avatar">AL</span><span class="who">Ana L.</span></div>
-                <div class="tile t4 you">
-                  <span class="avatar">You</span>
-                  <span class="who"><i class="mic"><b></b><b></b><b></b></i> You</span>
-                </div>
+              <div class="viewfinder you">
+                <svg class="person" viewBox="0 0 200 150" aria-hidden="true">
+                  <path class="body" d="M30 150c2-36 26-50 52-54h36c26 4 50 18 52 54z"/>
+                  <path class="neck" d="M86 78h28v20a14 14 0 0 1-28 0z"/>
+                  <ellipse class="face" cx="100" cy="58" rx="25" ry="31"/>
+                  <path class="hair" d="M73 58c-4-28 10-40 28-40s31 13 26 40c-3-12-8-18-14-21-12 5-28 4-34 3-3 4-5 10-6 18z"/>
+                </svg>
+                <span class="who"><i class="mic"><b></b><b></b><b></b></i> Take 1</span>
+                <span class="rec-btn"></span>
               </div>
             </div>
 
             <!-- menu bar + notch -->
             <div class="menubar">
-              <span class="mb-left"><b></b> Zoom &nbsp; Meeting &nbsp; View &nbsp; Window</span>
+              <span class="mb-left"><b></b> Camera &nbsp; File &nbsp; View &nbsp; Window</span>
               <span class="mb-right">▮▮▮ &nbsp; 9:41</span>
             </div>
             <div class="notch"><span class="cam"></span></div>
@@ -83,15 +84,15 @@
             <div class="prompter" aria-hidden="true">
               <div class="p-view">
                 <div class="p-text">
-                  <p>Hi everyone, and thanks for joining.</p>
+                  <p>Hi, and welcome back to the channel.</p>
                   <div class="p-pause"></div>
-                  <p>Today I want to walk you through <strong>three things</strong>: where we are, what changed this month, and what we need from you.</p>
+                  <p>In this video I want to show you <strong>three things</strong> that make talking to a camera feel a lot easier.</p>
                   <div class="p-pause"></div>
-                  <p>First, where we are. The project is on track, and the team shipped every milestone we planned.</p>
+                  <p>First, write the way you speak. Short sentences are easier to read, and easier to listen to.</p>
                   <div class="p-pause"></div>
-                  <p>Second, we moved the launch up by one week, because testing went better than expected.</p>
+                  <p>Second, slow down. A pause feels long to you, but it sounds natural when you play it back.</p>
                   <div class="p-pause"></div>
-                  <p>Finally, please review the proposal by Friday.</p>
+                  <p>And finally, look at the lens, not at yourself.</p>
                 </div>
               </div>
               <div class="p-guide"></div>
@@ -105,8 +106,8 @@
 
     <!-- ================= FEATURES ================= -->
     <section id="features" class="section">
-      <h2>Made for live calls</h2>
-      <p class="section-lede">Everything a teleprompter needs to be when you can't afford to look away.</p>
+      <h2>Made for recording</h2>
+      <p class="section-lede">Get through a take without memorizing lines or glancing at your notes.</p>
       <div class="grid">
         <article class="card">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 4h4v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/><path d="M7 11h10M7 14h7"/></svg>
@@ -120,31 +121,31 @@
         </article>
         <article class="card">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 4l16 16"/></svg>
-          <h3>Hidden from screen shares</h3>
-          <p>The overlay is excluded from screen capture, so you can share your whole screen and the people on the call won't see your notes.</p>
+          <h3>Hidden from screen recordings</h3>
+          <p>The overlay is excluded from screen capture, so you can record a tutorial or demo with your script on screen and keep it out of the video.</p>
         </article>
         <article class="card">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l6 16 2-7 7-2z"/></svg>
           <h3>Never steals focus</h3>
-          <p>It stays on top of everything, full-screen calls and every Space included, without ever taking keyboard focus from your call app.</p>
+          <p>It stays on top of everything, full-screen apps and every Space included, without ever taking keyboard focus from your recording app.</p>
         </article>
         <article class="card">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10"/></svg>
           <h3>Global shortcuts</h3>
-          <p>Play, pause, speed up, jump a sentence or restart while your call app is focused. Every shortcut can be changed.</p>
+          <p>Play, pause, speed up, jump back a sentence to redo a line, or restart for another take, all while your recording app is focused. Every shortcut can be changed.</p>
         </article>
         <article class="card">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
           <h3>Offline &amp; private</h3>
-          <p>No account, no analytics, no network requests. Audio levels are measured on your Mac and never recorded. Scripts stay on your disk.</p>
+          <p>No account, no analytics, no network requests. Cue only measures your mic level and never records audio itself. Scripts stay on your disk.</p>
         </article>
       </div>
     </section>
 
-    <!-- ================= SCREEN SHARE ================= -->
-    <section id="privacy" class="section">
-      <h2>Your notes stay yours</h2>
-      <p class="section-lede">Share your entire screen: you see the prompter, and the people on the call don't.</p>
+    <!-- ================= SCREEN RECORDING ================= -->
+    <section id="recording" class="section">
+      <h2>In front of you, not in the video</h2>
+      <p class="section-lede">Recording your screen too? You see the prompter. The recording doesn't.</p>
       <div class="compare">
         <figure>
           <div class="mini" data-clone="with"></div>
@@ -152,13 +153,13 @@
         </figure>
         <figure>
           <div class="mini" data-clone="without"></div>
-          <figcaption><span class="dot them"></span> What they see</figcaption>
+          <figcaption><span class="dot them"></span> In the screen recording</figcaption>
         </figure>
       </div>
       <p class="note">
-        We tested this on macOS 26 with ScreenCaptureKit, the capture system that Zoom, Teams, Meet in Chrome, OBS and QuickTime use.
-        Capture behavior can vary between apps and macOS versions, so try it once with your own setup.
-        The safest option is always to share a single window instead of the whole screen.
+        We tested this on macOS 26 with ScreenCaptureKit, the capture system that recorders like OBS and QuickTime use.
+        Capture behavior can vary between apps and macOS versions, so make a short test recording with your own setup first.
+        The safest option is to record a single window instead of the whole screen.
       </p>
     </section>
 
@@ -180,7 +181,7 @@
     <!-- ================= SHORTCUTS ================= -->
     <section id="shortcuts" class="section">
       <h2>Drive it without looking</h2>
-      <p class="section-lede">Global shortcuts work while your call app is in front. The defaults avoid clashing with system text selection and with Zoom and Teams.</p>
+      <p class="section-lede">Global shortcuts work while your recording app is in front, so you can pause, go back or start a new take without touching Cue.</p>
       <div class="keys">
         <div><span class="k"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Space</kbd></span><span>Play / pause</span></div>
         <div><span class="k"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↑</kbd> <kbd>↓</kbd></span><span>Faster / slower</span></div>
@@ -205,7 +206,7 @@
         </li>
         <li>
           <h3>Allow the microphone</h3>
-          <p>When you first use Voice mode, click <b>Allow</b>. Cue only measures loudness to decide when to scroll. Nothing is recorded or sent anywhere.</p>
+          <p>When you first use Voice mode, click <b>Allow</b>. Cue only measures loudness to decide when to scroll. Cue never records or sends audio.</p>
         </li>
       </ol>
       <p class="note">

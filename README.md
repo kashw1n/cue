@@ -1,9 +1,9 @@
 # Cue — a notch teleprompter for macOS
 
 Cue shows your script in a small overlay that hangs from the MacBook notch, right
-under the camera, so you can read while keeping natural eye contact on live video
-calls and streams. The overlay stays on top of everything (including full-screen
-apps), never takes focus from your call app, and is excluded from screen capture.
+under the camera, so you can read while recording a video and still look into the
+lens. The overlay stays on top of everything (including full-screen apps), never
+takes focus from your recording app, and is excluded from screen capture.
 
 Built with Tauri v2 (Rust) and vanilla TypeScript. Fully offline: no network
 requests, no analytics, no accounts.
@@ -25,7 +25,7 @@ requests, no analytics, no accounts.
   - **Manual:** trackpad or mouse wheel over the prompter, the arrow and Page Up/Down
     keys in the editor window, or the Up/Down shortcuts, which step one line.
 - **Hovering over the prompter pauses scrolling** in every mode.
-- **Global shortcuts** (they work while your call app is focused; change them in
+- **Global shortcuts** (they work while your recording app is focused; change them in
   *Settings → Shortcuts*). If a shortcut can't be registered, the settings panel
   says which one failed and why.
 
@@ -39,8 +39,8 @@ requests, no analytics, no accounts.
 
   The arrow, H and R defaults use ⌃⌥ rather than ⌘⇧. That's because ⌘⇧ with the
   arrow keys is the system-wide "select to start/end of line/document" shortcut,
-  which a global hotkey would take over in every app. Zoom and Teams also use ⌘⇧H
-  and ⌘⇧R.
+  which a global hotkey would take over in every app. ⌘⇧H and ⌘⇧R are also common
+  in-app shortcuts.
 - **Appearance** (previews live on the prompter): font size, font, line height,
   text width, text and background colors, background opacity, alignment, a
   reading-guide band near the top (closest to the camera), fade masks at the top
@@ -139,26 +139,25 @@ To distribute Cue to other people without these warnings, sign it with a Develop
 certificate and notarize it. See Tauri's
 [macOS code signing guide](https://v2.tauri.app/distribute/sign/macos/).
 
-## Hiding from screen sharing — tested, and its limits
+## Hiding from screen recordings — tested, and its limits
 
 The prompter window uses `NSWindowSharingNone` (Tauri `contentProtected: true`).
 Results on macOS 26.5:
 
 | Capture method | Result |
 |---|---|
-| ScreenCaptureKit, whole display (what Zoom, Teams, Meet in Chrome, OBS and QuickTime use on recent macOS) | **Hidden**: the capture shows what's behind the prompter |
+| ScreenCaptureKit, whole display (what recorders like OBS and QuickTime use on recent macOS) | **Hidden**: the capture shows what's behind the prompter |
 | ScreenCaptureKit, capturing the prompter window itself | **Hidden**: blank image |
 | `screencapture` (⌘⇧3 / ⌘⇧5 screenshots) | **Hidden** |
-| Zoom / Google Meet / Teams "share entire screen" | Please verify (see acceptance tests) |
-| QuickTime screen recording, OBS "macOS Screen Capture" | Please verify |
+| QuickTime screen recording, OBS "macOS Screen Capture" | Please verify (see acceptance tests) |
 
 Caveats:
 
 - Hiding the window is a request to the capturing app, not a guarantee. On some
   macOS 15.x releases, some ScreenCaptureKit clients were reported to ignore it,
-  and capture tools can change behavior between versions. **Test with your own
-  setup before relying on it.**
-- **The safest option is to share a specific window** (your slides or browser tab)
+  and capture tools can change behavior between versions. **Make a test
+  recording with your own setup before relying on it.**
+- **The safest option is to record a specific window** (your slides or browser tab)
   rather than the whole screen. The prompter is never part of another app's window.
 - An external camera pointed at your screen will, of course, see it.
 
@@ -168,9 +167,9 @@ Caveats:
   screen. Only a notch-wide black strip is drawn there, so menu-bar items on either
   side stay visible. Clicks in the menu-bar band directly around the prompter may
   land on the prompter, and hovering there pauses scrolling. Hide the prompter
-  (⌃⌥H) or use *Top center* if you need those menu items during a call.
+  (⌃⌥H) or use *Top center* if you need those menu items while recording.
 - The prompter never takes keyboard focus, which is how it avoids stealing focus
-  from your call app. Control it with the global shortcuts, the editor window, or
+  from your recording app. Control it with the global shortcuts, the editor window, or
   the trackpad.
 - Voice detection responds to loudness, not to words. Other people talking loudly
   close to your mic will also scroll the prompter. Headphones help, and you can
@@ -186,17 +185,17 @@ Caveats:
 
 1. **Placement.** Show the prompter (editor button, menu-bar icon, or ⌃⌥H). It hangs
    from the notch and the text starts right under the camera. It shouldn't block
-   your view of the call; adjust *Height* and *Text width* to taste.
-2. **Screen-share invisibility.** In Zoom, Meet and Teams, share **the entire
-   screen** and check from another device that the prompter isn't visible. Repeat
-   with QuickTime (*File → New Screen Recording*, full screen) and OBS (*macOS
-   Screen Capture*, display mode). Note the result for each app.
-3. **Full screen and Spaces.** Make the call app full screen, then switch Spaces
+   your view of the camera preview; adjust *Height* and *Text width* to taste.
+2. **Screen-recording invisibility.** Record **the entire screen** with QuickTime
+   (*File → New Screen Recording*) and OBS (*macOS Screen Capture*, display mode),
+   then play the recordings back and check that the prompter isn't visible. Note
+   the result for each app.
+3. **Full screen and Spaces.** Make the recording app full screen, then switch Spaces
    (Ctrl+← / Ctrl+→). The prompter stays visible and in place.
 4. **Voice mode.** Talk: it scrolls. Stop: it eases to a stop within about a second.
    Leave a fan or music playing quietly in the background: it stays still.
-5. **Global shortcuts.** With the call app focused, try ⌘⇧Space, ⌃⌥↑/↓, ⌃⌥←/→, ⌃⌥H
-   and ⌃⌥R. The call app keeps focus the whole time.
+5. **Global shortcuts.** With the recording app focused, try ⌘⇧Space, ⌃⌥↑/↓, ⌃⌥←/→, ⌃⌥H
+   and ⌃⌥R. The recording app keeps focus the whole time.
 6. **Persistence.** Change settings, add or import scripts, read partway through one,
    then quit (⌘Q or the menu-bar icon) and reopen. Everything is restored, including
    the reading position.

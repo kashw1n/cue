@@ -1,5 +1,5 @@
 //! Configurable global shortcuts. They are registered from Rust so they work
-//! while any other app (the call app) is focused; each maps to a prompter action.
+//! while any other app (the recording app) is focused; each maps to a prompter action.
 
 use std::collections::HashMap;
 use std::str::FromStr;
